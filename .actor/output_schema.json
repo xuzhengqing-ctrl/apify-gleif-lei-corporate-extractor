@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GLEIF Global LEI Corporate Registry and Ownership Extractor Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "GLEIF Legal Entity Records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-gleif-lei-corporate-extractor",
+  "title": "GLEIF Global LEI Corporate Registry and Ownership Extractor",
+  "description": "Extract verified global corporate entities from the official GLEIF LEI registry with legal names, registration numbers, addresses, SWIFT BIC and ISIN mappings, entity status, renewal dates, and parent-subsidiary ownership data without proxies or API keys.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "title": "GLEIF Global LEI Corporate Registry and Ownership Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Company Name or Fulltext Keyword (Optional)",
+      "type": "string",
+      "description": "Keyword to search global legal entities (e.g., Holdings, Capital, Bank, Apple, Siemens, Fund).",
+      "editor": "textfield",
+      "default": "Holdings"
+    },
+    "searchScope": {
+      "title": "Search Scope",
+      "type": "string",
+      "description": "Search across all indexed entity fields (fulltext) or restrict matching to official Legal Name only.",
+      "editor": "select",
+      "default": "legalName",
+      "enum": ["legalName", "fulltext"],
+      "enumTitles": ["Legal Name Only", "Fulltext (All Fields)"]
+    },
+    "country": {
+      "title": "Legal Country Code (Optional, ISO 2-Letter)",
+      "type": "string",
+      "description": "Optional ISO 3166-1 alpha-2 country code filter (e.g., US, GB, DE, FR, SG, HK, KY, NL, CH).",
+      "editor": "textfield",
+      "default": "US"
+    },
+    "entityCategory": {
+      "title": "Entity Category",
+      "type": "string",
+      "description": "Filter by GLEIF legal entity category.",
+      "editor": "select",
+      "default": "all",
+      "enum": [
+        "all",
+        "GENERAL",
+        "FUND",
+        "BRANCH",
+        "SOLE_PROPRIETOR",
+        "RESIDENT_GOVERNMENT_ENTITY",
+        "INTERNATIONAL_ORGANIZATION"
+      ],
+      "enumTitles": [
+        "All Categories",
+        "General Corporate Entity",
+        "Investment Fund",
+        "Branch Office",
+        "Sole Proprietor",
+        "Government Entity",
+        "International Organization"
+      ]
+    },
+    "registrationStatus": {
+      "title": "LEI Registration Status",
+      "type": "string",
+      "description": "Filter by current LEI registration standing.",
+      "editor": "select",
+      "default": "ISSUED",
+      "enum": ["all", "ISSUED", "LAPSED", "RETIRED", "MERGED", "PENDING_TRANSFER"],
+      "enumTitles": [
+        "All Registration Statuses",
+        "ISSUED (Active & Valid)",
+        "LAPSED (Renewal Overdue)",
+        "RETIRED",
+        "MERGED",
+        "PENDING_TRANSFER"
+      ]
+    },
+    "entityStatus": {
+      "title": "Legal Entity Status",
+      "type": "string",
+      "description": "Filter by whether the underlying legal entity is operating or inactive.",
+      "editor": "select",
+      "default": "ACTIVE",
+      "enum": ["all", "ACTIVE", "INACTIVE"],
+      "enumTitles": ["All Entity Statuses", "ACTIVE", "INACTIVE"]
+    },
+    "parentLeiForSubsidiaries": {
+      "title": "Parent LEI to List Subsidiaries (Optional)",
+      "type": "string",
+      "description": "Optional 20-character parent LEI code to extract all reported child subsidiaries owned by this parent entity.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "leiCodes": {
+      "title": "Direct 20-Character LEI Codes (Optional)",
+      "type": "array",
+      "description": "Optional list of exact 20-character LEI codes to verify in batch, bypassing keyword search.",
+      "editor": "stringList",
+      "default": []
+    },
+    "bicCodes": {
+      "title": "SWIFT BIC Codes to Map to LEI (Optional)",
+      "type": "array",
+      "description": "Optional list of 8- or 11-character SWIFT BIC codes (e.g., DEUTDEFFXXX, CHASUS33XXX) to map directly to legal entities.",
+      "editor": "stringList",
+      "default": []
+    },
+    "isinCodes": {
+      "title": "Security ISIN Codes to Map to LEI (Optional)",
+      "type": "array",
+      "description": "Optional list of 12-character ISIN codes (e.g., US0378331005) to resolve issuer legal entities.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeParentEntities": {
+      "title": "Enrich Direct & Ultimate Parent Names (Up to 25 Records)",
+      "type": "boolean",
+      "description": "Optionally fetch direct and ultimate parent legal names and LEIs for each record (capped at 25 entities per run to respect GLEIF public rate limits).",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum Entities to Extract",
+      "type": "integer",
+      "description": "Maximum number of GLEIF corporate records to export.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

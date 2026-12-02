@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "title": "GLEIF Legal Entity Records",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "lei",
+          "legalName",
+          "entityStatus",
+          "registrationStatus",
+          "entityCategory",
+          "legalCountry",
+          "legalCity",
+          "jurisdiction",
+          "registrationAuthorityEntityId",
+          "bicSummary",
+          "nextRenewalDate",
+          "gleifUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
